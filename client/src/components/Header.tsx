@@ -13,7 +13,7 @@ export default function Header({ onAdd }: HeaderProps) {
           <BookOpen size={22} />
         </div>
         <div>
-          <h2>ReviseIt</h2>
+          <h2>Revision-DSA</h2>
           <span>Smart Revision Tracker</span>
         </div>
       </div>
