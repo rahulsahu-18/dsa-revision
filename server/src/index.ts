@@ -8,14 +8,14 @@ dotenv.config();
 
 const app = express();
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: "https://dsa-revision-tawny.vercel.app/",
 }));
 app.use(express.json());
 app.use(cookieParser());
 app.use('/api/problems/',router);
 const port = process.env.PORT || 5000;
 
-app.listen(port,()=>{
-    connectDB();
+app.listen(port,async ()=>{
+    await connectDB();
     console.log(`server started on ${port}`);
 })
