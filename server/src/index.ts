@@ -7,9 +7,16 @@ import cors from "cors";
 dotenv.config();
 
 const app = express();
-app.use(cors({
-  origin: "https://dsa-revision-tawny.vercel.app/",
-}));
+app.use(
+  cors({
+    origin: [
+      "https://dsa-revision-tawny.vercel.app",
+      "http://localhost:5173",
+    ],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    credentials: true,
+  })
+);
 app.use(express.json());
 app.use(cookieParser());
 app.use('/api/problems/',router);
