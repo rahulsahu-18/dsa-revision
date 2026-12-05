@@ -7,7 +7,7 @@ export interface IDocument extends Document {
   link: string;
   revisionStage: number;
   status: RevisionStatus;
-  nextReviewAt?: Date;   
+  nextReviewAt?: string;   
   createdAt: Date;
   updatedAt: Date;
 }
@@ -17,7 +17,7 @@ const documentSchema = new Schema<IDocument>(
     title: { type: String, required: true, trim: true },
     link: { type: String, required: true, trim: true },
     revisionStage: { type: Number, default: 0, required: true },
-    nextReviewAt: { type: Date },
+    nextReviewAt: { type: String },
     status: {
       type: String,
       enum: ["active", "completed"],
